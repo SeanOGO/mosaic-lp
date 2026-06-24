@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>地域 × JPYC — あるやうむとJPYC EC</title>
+  <meta name="description" content="地域おこしとWeb3。JPYC（日本円ステーブルコイン）で買えるオンラインショップのご案内。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --accent: #1a7f6e;
+      --accent-soft: #e8f5f2;
+      --link: #1565c0;
+      --text: #2d3748;
+      --muted: #64748b;
+      --card: #ffffff;
+      --border: #dbeafe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Zen Maru Gothic", "Hiragino Sans", sans-serif;
+      color: var(--text);
+      background: linear-gradient(165deg, #f0fdf9 0%, #fff 45%, #eff6ff 100%);
+      line-height: 1.75;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      line-height: 1.45;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .lead {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 18px rgba(26, 127, 110, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--link);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .example {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.75rem 0 0;
+    }
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">イベント配布用</p>
+    <h1>地域の魅力を、今日からつなぐ</h1>
+    <p class="lead">
+      あるやうむは地域おこしとWeb3の取り組みです。
+      あわせて、JPYC（日本円ステーブルコイン）で買えるオンラインショップもご利用いただけます。
+    </p>
+
+    <section class="card">
+      <h2>あるやうむ（地域おこし）</h2>
+      <p>
+        自治体と連携し、ふるさと納税NFT、観光、地域おこし協力隊のDAOなど、
+        地域の体験や特産をデジタルでつなぐプロジェクトです。
+      </p>
+      <a class="btn" href="https://alyawmu.com/" rel="noopener noreferrer">あるやうむ公式</a>
+    </section>
+
+    <section class="card">
+      <h2>JPYCで買い物ができるEC</h2>
+      <p>
+        日本円に連動したステーブルコイン「JPYC」で、オンラインショップのお買い物ができます。
+        ウォレットアプリからお支払いいただけます。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://ec.jpyc-service.com/" rel="noopener noreferrer">JPYC ECトップ</a>
+      </div>
+      <p class="example">
+        出店例：<a href="https://ec.jpyc-service.com/shops/mosaic">人生モザイク</a>（日記を1枚の絵に）
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p class="future" style="margin-bottom: 0.85rem">
+        本ページはイベント配布用のご案内です。<br />
+        JPYC EC：Mameta／紹介：Sean OGO
+      </p>
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">クラフトジャパン株式会社</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="サイトマップ">
+        <p class="footer-sitemap__title">サイトマップ</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="corporate.html">法人・団体向け</a></li>
+          <li><a href="history.html">日本史デモ（ホバー）</a></li>
+          <li><a href="happynote.html">ハッピーノート（DL・バックアップ）</a></li>
+          <li><a href="faq.html">Q&amp;A</a></li>
+          <li><a href="law.html">特商法・返品</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

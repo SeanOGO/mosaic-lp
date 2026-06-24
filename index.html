@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Note Mosaic — あなたの日々を、一枚の絵に</title>
+  <meta name="description" content="日記や記録を1日1色のタイルに並べた一枚の絵。続けてきた日々を、自分の目で確かめるサービスです。" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="lp lp--pesham">
+    <nav class="lang-nav" aria-label="Language">
+      <span class="lang-nav__current" aria-current="page">日本語</span>
+      <a href="en/index.html" lang="en">English</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero__main">
+        <p class="eyebrow">Happy Note Mosaic</p>
+        <h1 class="hero-title" aria-label="あなたの日々を、一枚の絵に">
+          <span class="hero-title__soft">あなたの</span><span class="hero-title__life">日々</span><span class="hero-title__soft">を、</span><span class="hero-title__art">一枚</span><span class="hero-title__work">の絵</span><span class="hero-title__ni">に</span>
+        </h1>
+        <p class="lead">
+          続けてきた記録は、きっとあなたの中にあります。<br />
+          でも、<strong>ひと目で「自分の人生」と感じられる形</strong>には、なっていないかもしれません。
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#showcase">制作例を見る</a>
+          <a class="btn btn-outline" href="mailto:info.contact@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E8%B3%AA%E5%95%8F">まず相談する</a>
+          <a class="btn btn-outline hero-cta__org" href="corporate.html">法人・団体の方はこちら</a>
+        </div>
+      </div>
+      <figure class="hero__luna">
+        <div class="hero__luna-img-wrap">
+          <img
+            src="assets/luna-hero.png"
+            alt="ハッピーノート ルナちゃん"
+            width="220"
+            height="auto"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="hero__luna-title">
+          <span class="hero__luna-title-line">マスコットキャラクター</span>
+          <span class="hero__luna-title-line">「ハッピーノートルナちゃん」</span>
+        </figcaption>
+      </figure>
+    </header>
+
+    <section class="showcase card" id="showcase">
+      <h2>これが、Happy Note Mosaic です</h2>
+      <p class="showcase__lead">
+        続けてきた記録を、<strong>1日1色のタイル</strong>に並べた一枚の絵。
+        以下は開発者ショーンの<strong>25年分（2001〜2026年、9,496日）</strong>の制作実例です。
+      </p>
+      <figure class="figure-mosaic showcase__figure">
+        <div class="figure-viewport">
+          <img
+            src="assets/260622_ハッピーノートモザイク額縁付き.png"
+            alt="制作実例：標準仕上げ（2001〜2026年、9496日）"
+            width="1220"
+            height="880"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption>標準仕上げ／上→下：2001年→2026年／1マス＝1日</figcaption>
+      </figure>
+      <ul class="case-read showcase__read">
+        <li><strong>上→下</strong>　年が進む</li>
+        <li><strong>1マス＝1日</strong></li>
+        <li>色は日記の言葉から<strong>感情分析</strong>（AI支援で調整）</li>
+      </ul>
+      <p class="showcase__more">
+        <a class="btn btn-outline" href="#case-study">メタリック仕上げ・色の読み方・制作者の声</a>
+      </p>
+    </section>
+
+    <nav class="page-nav card-soft" aria-label="ページ内リンク">
+      <a href="#showcase">制作例</a>
+      <a href="#situation">いまの記録</a>
+      <a href="#benefit">得られること</a>
+      <a href="#use-cases">こんな方に</a>
+      <a href="#you-can">あなたもつくれる</a>
+      <a href="corporate.html">法人向け</a>
+      <a href="#flow">依頼の流れ</a>
+      <a href="#pricing">料金</a>
+    </nav>
+
+    <section class="situation card" id="situation">
+      <h2>モザイクがないいま — 記録はあるのに、全体が見えない</h2>
+      <p>
+        スマホの日記アプリ、紙のノート、メモ帳に残した言葉——<br />
+        日々はちゃんと積み重なっているはずなのに、
+        <strong>「自分はどんな時期をどう生きてきたか」</strong>を、一枚で振り返ることは難しい。
+      </p>
+      <ul class="situation__list">
+        <li>続けているのに、<strong>達成感や手応えが薄い</strong></li>
+        <li>家族や友人に伝えたいのに、<strong>説明する言葉が見つからない</strong></li>
+        <li>還暦や周年など、<strong>「形に残す」タイミング</strong>が来ている</li>
+        <li>自分史や出版を考えているが、<strong>文章だけでは物足りない</strong></li>
+      </ul>
+      <p class="situation__close">
+        これは、あなただけの悩みではありません。<br />
+        記録はある。でも、<strong>自分ごととして胸に届く「一枚」</strong>がまだない——そんな方が多いのです。
+      </p>
+    </section>
+
+    <section class="benefit card-soft" id="benefit">
+      <h2>一枚の絵があると — 日々が「自分の人生」として返ってくる</h2>
+      <p class="benefit__lead">
+        1日1色のタイルに並べたモザイクは、記録の<strong>可視化</strong>です。
+        言葉を読み返すのとは違う、<strong>ひと目でわかる手応え</strong>があります。
+      </p>
+      <div class="benefit__grid">
+        <article>
+          <h3>振り返りの満足感</h3>
+          <p>何年分もの日々が、色と形として並ぶ。続けてきた自分を、初めて「見た」ときの感動。</p>
+        </article>
+        <article>
+          <h3>伝えやすさ</h3>
+          <p>家族への贈り物、自分史の挿絵、記念の一枚——説明がいらないほど、物語になる。</p>
+        </article>
+        <article>
+          <h3>これからの励み</h3>
+          <p>明るい色が増えていくほうへ。これからも記録を続けたい、と思えるきっかけに。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="use-cases card" id="use-cases">
+      <h2>こんな方に、ピンときていませんか？</h2>
+      <p class="use-cases__intro">
+        特定のアプリを使っているかどうかは問いません。<br />
+        <strong>「自分の記録を、一枚の作品にしたい」</strong>——その気持ちがあれば、話は始められます。
+      </p>
+      <ul class="use-cases__grid">
+        <li>
+          <strong>日記を続けている方</strong>
+          <span>アプリでも紙でも。積み上げた日々を、自分の目で確かめたい。</span>
+        </li>
+        <li>
+          <strong>自分史・自費出版を考えている方</strong>
+          <span>文章に加えて、「人生の色」を作品の一部にしたい。</span>
+        </li>
+        <li>
+          <strong>記念ギフトを探している方</strong>
+          <span>還暦・結婚記念日・親への贈り物に、世界にひとつだけの一枚を。</span>
+        </li>
+        <li>
+          <strong>紹介・法人のご担当者様</strong>
+          <span>自分史に加え、<strong>社史</strong>やコミュニティの歴史テキストからも制作できます。宿泊・出版・商工会など、お客様・会員の方へご提案したい。（<a href="#partner">詳細</a>）</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="you-can card-soft" id="you-can">
+      <h2>あなたも、つくれます</h2>
+      <p>
+        必要なのは、<strong>あなたの記録データ</strong>です。
+        形式はいくつかあります。わからないことは、メールで一緒に整理します。
+      </p>
+      <ol class="you-can__types">
+        <li>
+          <strong>デジタル日記</strong> — テキストやエクスポートデータ（形式はご相談）
+        </li>
+        <li>
+          <strong>紙の日記</strong> — スキャン・データ化から（分量によりお見積り）
+        </li>
+        <li>
+          <strong>専用アプリのバックアップ</strong> — 対応アプリの場合は .bak ファイルから制作
+          <span class="you-can__sub">
+            日記アプリ「ハッピーノート」をお使いの方は
+            <a href="happynote.html">バックアップの取り方</a>をご覧ください（別ページ）。
+          </span>
+        </li>
+      </ol>
+      <p class="you-can__cta">
+        <a class="btn" href="mailto:info.contact@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E8%B3%AA%E5%95%8F">記録の種類を相談する</a>
+      </p>
+    </section>
+
+    <section class="case-study card-soft" id="case-study">
+      <h2>仕上げの違いと、色の読み方</h2>
+      <p class="case-study__frame">
+        標準とメタリックから<strong>どちらか1枚</strong>をお選びいただけます。
+        銘板に「Metallic」とあるのがメタリック版です。
+      </p>
+
+      <div class="mosaic-gallery">
+        <article class="mosaic-variant">
+          <h3 class="mosaic-variant__title">メタリック（2001〜2026年）</h3>
+          <p class="mosaic-variant__meta">25年分、9,496日、光沢・明るめの仕上げ</p>
+          <figure class="figure-mosaic">
+            <div class="figure-viewport">
+              <img
+                src="assets/260622_ハッピーノートモザイク額縁付き_メタリック.png"
+                alt="制作実例：メタリック仕上げ（2001〜2026年、9496日）"
+                width="1220"
+                height="884"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>上→下：2001年→2026年／1マス＝1日</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <figure class="figure-legend">
+        <img src="assets/legend.png" alt="色の読み方（凡例）" loading="lazy" />
+        <figcaption>色の読み方</figcaption>
+      </figure>
+      <div class="case-voice">
+        <h3>モザイクを見たとき</h3>
+        <p>
+          下のほう、つまり<strong>最近になるほど</strong>、オレンジや黄が増えています。ハッピーノートの色に近づいています。
+        </p>
+        <p>
+          上のほうは、ミントや薄い緑、青が多い印象でした。すこし不安だった時期もあったのだな、と感じました。
+        </p>
+        <p>
+          <strong>ハッピーノートを続けてきて、本当によかった。</strong>
+          続けるほど、この絵をハッピーノートカラーで染めていきたいと思いました。
+        </p>
+        <p class="case-note">
+          ハッピーノートは、日々の小さなよいことを拾い上げる習慣の道具です。誠実に、自分の人生の色を豊かにしていきたいと思っています。
+        </p>
+      </div>
+    </section>
+
+    <section class="voices card-soft" id="voices">
+      <h2>ほかの方の体験</h2>
+      <p>
+        モニター利用者の声は、順次掲載予定です。
+        体験モニターにご協力いただける方は、
+        <a href="mailto:info.contact@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC%E5%8D%94%E5%8A%9B">お問い合わせ</a>
+        ください。
+      </p>
+      <p class="voices__note">
+        ※ 掲載にはご本人の同意をいただきます。
+      </p>
+    </section>
+
+    <section class="flow" id="flow">
+      <h2>ご依頼の流れ</h2>
+      <p class="flow-lead">
+        お客様の記録（データ）をお送りいただき、弊社が感情分析と加工を行い、モザイクの画像ファイル（PNG）をお届けします。
+      </p>
+      <ol class="flow-steps">
+        <li>
+          <span class="flow-role">お客様：</span>
+          メールでご連絡ください（<a href="mailto:info.contact@craftinter.biz">info.contact@craftinter.biz</a>）。<br />
+          あわせて、<strong>記録の種類</strong>（デジタル日記／紙／アプリのバックアップなど）をお知らせください。
+        </li>
+        <li>
+          <span class="flow-role">お客様：</span>
+          データをお送りください。送り方は種類に応じてメールでご案内します。
+          ハッピーノートをお使いの方は<a href="happynote.html">バックアップ手順</a>をご参照ください。
+        </li>
+        <li>
+          <span class="flow-role">弊社：</span>
+          感情分析とプログラムで処理し（日記の内容は読みません）、モザイクを制作して画像ファイル（PNG）でお届けします。
+        </li>
+      </ol>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <h2>料金</h2>
+      <p class="campaign-lead">
+        ただいま<strong>ソフトオープンキャンペーン</strong>中です。<br />
+        通常価格から<strong>50%オフ</strong>のキャンペーン価格でご案内しています。
+      </p>
+      <div class="cards">
+        <article class="card">
+          <p class="price-badge">キャンペーン価格</p>
+          <h3>フル・デジタル</h3>
+          <p class="desc">Happy Noteのバックアップ（.bak）から、Happy Note Mosaic をお作りします</p>
+          <p class="price-old">通常 30,000円（税込）</p>
+          <p class="price-now"><span>15,000円</span></p>
+          <p class="price-save">ソフトオープンにつき 50%オフ</p>
+          <a class="btn" href="mailto:shinjiogo@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E3%83%95%E3%83%AB%E3%83%BB%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%20%E8%B3%BC%E5%85%A5%E5%B8%8C%E6%9C%9B">メールで依頼する</a>
+        </article>
+        <article class="card featured">
+          <p class="price-badge">キャンペーン価格</p>
+          <h3>デジタル日記（ハッピーノート以外）</h3>
+          <p class="desc">テキスト形式でデータをいただければ作成いたします</p>
+          <p class="price-old">通常 60,000円（税込）</p>
+          <p class="price-now"><span>30,000円</span></p>
+          <p class="price-save">ソフトオープンにつき 50%オフ</p>
+          <a class="btn" href="mailto:shinjiogo@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E6%97%A5%E8%A8%98%EF%BC%88HN%E4%BB%A5%E5%A4%96%EF%BC%89%20%E8%B3%BC%E5%85%A5%E5%B8%8C%E6%9C%9B">メールで依頼する</a>
+        </article>
+        <article class="card">
+          <h3>紙・印刷</h3>
+          <p class="desc">サイズ・枚数・データ化の要否によりお見積り</p>
+          <p class="price-consult">ご相談</p>
+          <a class="btn btn-outline" href="mailto:shinjiogo@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E7%B4%99%E3%83%BB%E8%A6%8B%E7%A9%8D%20%E7%9B%B8%E8%AB%87">見積を問い合わせる</a>
+        </article>
+      </div>
+      <p class="note">
+        キャンペーンはソフトオープン期間中のご案内です。終了時期は事前にお知らせします。<br />
+        表示価格は税込の目安です。データ送付後の正式見積で確定します。
+      </p>
+    </section>
+
+    <section class="partner card" id="partner">
+      <h2>紹介・法人のご担当者様へ</h2>
+      <p>
+        個人の自分史に加え、<strong>社史</strong>（会社の歴史）やコミュニティ・団体の記録テキスト（年表、社内報、町史の下書きなど）からの制作にも対応しています。
+        宿泊・商店・出版・自分史コミュニティ・商工会などからの<strong>ご紹介</strong>も歓迎します。成約時の紹介料などは、個別にご相談ください。
+      </p>
+      <p>
+        <a class="btn btn-outline" href="corporate.html">法人・団体向けページ（日本史デモ付き）</a>
+      </p>
+      <p>
+        <a href="mailto:info.contact@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E7%B4%B9%E4%BB%8B%E3%83%BB%E6%B3%95%E4%BA%BA%E5%90%91%E3%81%91%E7%9B%B8%E8%AB%87">紹介・法人向けのお問い合わせ</a>
+      </p>
+    </section>
+
+    <section class="hn-teaser card hn-teaser--appendix">
+      <h2>ハッピーノートをお使いの方へ（補足）</h2>
+      <p>
+        ご依頼には<strong>バックアップファイル（.bak）</strong>が必要です。手順は別ページにまとめています。
+      </p>
+      <div class="teaser-links">
+        <a class="btn" href="happynote.html">バックアップの取り方（画像付き）</a>
+        <a class="btn btn-outline" href="happynote.html#download">ハッピーノートアプリのダウンロード</a>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <h2>プライバシーとデータの取り扱い</h2>
+      <ul>
+        <li>
+          バックアップをお送りいただく前に、
+          <strong>ご自身が安心できるよう、特に秘密にしたい記述は削除してください。</strong>
+        </li>
+        <li>
+          日記の内容は個人情報です。
+          <strong>弊社は日記の内容を読みません。</strong>
+          タイルの色付けは、<strong>感情分析とプログラムによる自動処理</strong>です。
+        </li>
+        <li>
+          お預かりしたバックアップは、弊社の管理するローカル環境で処理します。アート作品（PNG）の納品後、
+          <strong>原則30日以内にバックアップデータを削除</strong>
+          します。第三者への再提供は行いません。
+          また、クラウド共有サービスに上げて公開することも、アップロードすることもしません。
+        </li>
+      </ul>
+    </section>
+
+    <section class="profile card-soft">
+      <h2>制作</h2>
+      <p>
+        <strong>ショーン</strong><br />
+        いばしょクリエイター。ハッピーノートを仲間と創っています。感謝日記活動、現代ハガキ道、俳句。
+      </p>
+      <p>
+        <a href="https://lit.link/shinjiseanogo" target="_blank" rel="noopener noreferrer">lit.link/shinjiseanogo</a>
+      </p>
+    </section>
+
+    <section class="cta-row">
+      <a class="btn btn-large" href="mailto:shinjiogo@craftinter.biz?subject=%E3%80%90%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%80%91%E8%B3%BC%E5%85%A5%E3%83%BB%E8%B3%AA%E5%95%8F">購入・質問はメールへ</a>
+      <a class="btn btn-outline btn-large" href="faq.html">よくある質問（Q&amp;A）</a>
+      <a class="btn btn-outline btn-large" href="happynote.html">ハッピーノート（ダウンロード・バックアップ）</a>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">クラフトジャパン株式会社</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="サイトマップ">
+        <p class="footer-sitemap__title">サイトマップ</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="corporate.html">法人・団体向け</a></li>
+          <li><a href="history.html">日本史デモ（ホバー）</a></li>
+          <li><a href="happynote.html">ハッピーノート（DL・バックアップ）</a></li>
+          <li><a href="faq.html">Q&amp;A</a></li>
+          <li><a href="law.html">特商法・返品</a></li>
+        </ul>
+      </nav>
+      <p class="future">決済方法（JPYC 等）は順次拡充予定です。</p>
+    </footer>
+  </main>
+</body>
+</html>

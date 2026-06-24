@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Japan History Mosaic — Hover demo | Happy Note Mosaic</title>
+  <meta name="description" content="794–2026 Japan in 1,233 tiles. Hover to see year, event, mood, and excerpt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../history-demo.css" />
+</head>
+<body>
+  <main class="history-demo">
+    <nav class="lang-nav" aria-label="Language">
+      <a href="../history.html" lang="ja">日本語</a>
+      <span class="lang-nav__current" aria-current="page">English</span>
+      <a href="corporate.html">For organizations</a>
+    </nav>
+
+    <p class="demo-banner">Demo — Japan 794–2026. Move the mouse over the mosaic to read each year.</p>
+    <h1>Japan History Mosaic — Hover demo</h1>
+    <p class="lead">One tile = one year · Personified chronicle excerpts · Powered by Happy Note</p>
+
+    <div class="layout">
+      <div class="mingei-wall">
+        <div class="mingei-frame">
+          <div class="mingei-mat">
+            <img id="mosaic" src="../assets/history/mosaic_plain.png" alt="Japan history mosaic 794–2026" />
+          </div>
+        </div>
+        <div class="mingei-placard">
+          <p class="title">Japan History Mosaic</p>
+          <p class="sub">1,233 years · Metallic</p>
+        </div>
+      </div>
+
+      <aside id="panel">
+        <div class="year" id="pYear">Loading…</div>
+        <div class="event" id="pEvent"></div>
+        <div class="hint" id="pHint">Preparing data</div>
+        <div id="pBody" class="body empty">Please wait</div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">Craft Japan Co., Ltd.</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="Sitemap">
+        <p class="footer-sitemap__title">Sitemap</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="corporate.html">For organizations</a></li>
+          <li><a href="history.html">Japan history demo</a></li>
+          <li><a href="happynote.html">Happy Note (download)</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="law.html">Legal &amp; returns</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    let meta = null;
+    let byIndex = null;
+    let ready = false;
+    let lastIdx = -1;
+
+    const pYear = document.getElementById("pYear");
+    const pEvent = document.getElementById("pEvent");
+    const pHint = document.getElementById("pHint");
+    const pBody = document.getElementById("pBody");
+    const panel = document.getElementById("panel");
+    const img = document.getElementById("mosaic");
+
+    function showError(msg) {
+      panel.style.borderColor = "#c44";
+      pYear.textContent = "Error";
+      pHint.textContent = msg;
+      pBody.textContent = "Check assets/history/tiles_hover.json";
+    }
+
+    function tileAt(ev) {
+      if (!ready || !meta) return undefined;
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0) return undefined;
+      const iw = meta.image_width || img.naturalWidth;
+      const ih = meta.image_height || img.naturalHeight;
+      const x = ((ev.clientX - rect.left) / rect.width) * iw;
+      const y = ((ev.clientY - rect.top) / rect.height) * ih;
+      const ml = meta.margin_left;
+      const mt = meta.margin_top || 0;
+      const tw = meta.tile_px + (meta.gap || 0);
+      if (x < ml || y < mt || y >= mt + meta.mosaic_height) return null;
+      if (x >= ml + meta.mosaic_width) return null;
+      const col = Math.floor((x - ml) / tw);
+      const row = Math.floor((y - mt) / tw);
+      if (col < 0 || col >= meta.cols || row < 0 || row >= meta.rows) return null;
+      return row * meta.cols + col;
+    }
+
+    function showTile(idx) {
+      if (idx === lastIdx) return;
+      lastIdx = idx;
+      if (idx == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Outside tiles";
+        pBody.textContent = "Hover over a colored tile.";
+        pBody.className = "body empty";
+        return;
+      }
+      const t = byIndex.get(idx);
+      if (!t || t.year == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Padding";
+        pBody.textContent = "";
+        pBody.className = "body empty";
+        return;
+      }
+      pYear.textContent = t.en || t.year;
+      pEvent.textContent = t.title_en || "";
+      if (!t.recorded) {
+        pHint.textContent = "No entry";
+        pBody.textContent = "No data for this year.";
+        pBody.className = "body empty";
+        return;
+      }
+      pHint.textContent = "Mood: " + (t.mood_en || t.mood || "—");
+      pBody.textContent = t.excerpt_en || "";
+      pBody.className = "body";
+    }
+
+    function enableViewer() {
+      ready = true;
+      pYear.textContent = "—";
+      pHint.textContent = "Move over the mosaic";
+      pBody.textContent = "An excerpt will appear here";
+      img.addEventListener("mousemove", (ev) => showTile(tileAt(ev)));
+      img.addEventListener("mouseleave", () => {
+        lastIdx = -2;
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Move over the mosaic";
+        pBody.textContent = "An excerpt will appear here";
+        pBody.className = "body empty";
+      });
+    }
+
+    Promise.all([
+      new Promise((resolve, reject) => {
+        if (img.complete && img.naturalWidth > 0) resolve();
+        else {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("mosaic_plain.png"));
+        }
+      }),
+      fetch("../assets/history/tiles_hover.json").then((r) => {
+        if (!r.ok) throw new Error("tiles_hover.json");
+        return r.json();
+      }),
+    ])
+      .then(([, data]) => {
+        meta = data.meta;
+        meta.image_width = img.naturalWidth;
+        meta.image_height = img.naturalHeight;
+        byIndex = new Map(data.tiles.map((t) => [t.i, t]));
+        enableViewer();
+      })
+      .catch((e) => showError(String(e.message || e)));
+  </script>
+</body>
+</html>

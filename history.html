@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>日本史モザイク — ホバーデモ | Happy Note Mosaic</title>
+  <meta name="description" content="794–2026年、1,233タイルの日本史モザイク。マウスを乗せると年・出来事・基调・年記抜粋が表示されます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="history-demo.css" />
+</head>
+<body>
+  <main class="history-demo">
+    <nav class="lang-nav" aria-label="Language">
+      <span class="lang-nav__current" aria-current="page">日本語</span>
+      <a href="en/history.html" lang="en">English</a>
+      <a href="corporate.html">法人向け</a>
+    </nav>
+
+    <p class="demo-banner">デモ — 日本の歴史（794–2026）。モザイク上をなぞると、各年の概要が右に表示されます。</p>
+    <h1>日本の歴史モザイク — ホバーデモ</h1>
+    <p class="lead">1タイル＝1年 · 擬人化年記の抜粋 · Powered by ハッピーノート</p>
+
+    <div class="layout">
+      <div class="mingei-wall">
+        <div class="mingei-frame">
+          <div class="mingei-mat">
+            <img id="mosaic" src="assets/history/mosaic_plain.png" alt="日本の歴史モザイク 794–2026" />
+          </div>
+        </div>
+        <div class="mingei-placard">
+          <p class="title">日本の歴史モザイク</p>
+          <p class="sub">1,233 years · Metallic</p>
+        </div>
+      </div>
+
+      <aside id="panel">
+        <div class="year" id="pYear">読み込み中…</div>
+        <div class="event" id="pEvent"></div>
+        <div class="hint" id="pHint">データを準備しています</div>
+        <div id="pBody" class="body empty">しばらくお待ちください</div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">クラフトジャパン株式会社</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="サイトマップ">
+        <p class="footer-sitemap__title">サイトマップ</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="corporate.html">法人・団体向け</a></li>
+          <li><a href="history.html">日本史デモ（ホバー）</a></li>
+          <li><a href="happynote.html">ハッピーノート（DL・バックアップ）</a></li>
+          <li><a href="faq.html">Q&amp;A</a></li>
+          <li><a href="law.html">特商法・返品</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const LANG = "ja";
+    let meta = null;
+    let byIndex = null;
+    let ready = false;
+    let lastIdx = -1;
+
+    const pYear = document.getElementById("pYear");
+    const pEvent = document.getElementById("pEvent");
+    const pHint = document.getElementById("pHint");
+    const pBody = document.getElementById("pBody");
+    const panel = document.getElementById("panel");
+    const img = document.getElementById("mosaic");
+
+    function showError(msg) {
+      panel.style.borderColor = "#c44";
+      pYear.textContent = "エラー";
+      pHint.textContent = msg;
+      pBody.textContent = "assets/history/tiles_hover.json を確認してください。";
+    }
+
+    function tileAt(ev) {
+      if (!ready || !meta) return undefined;
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0) return undefined;
+      const iw = meta.image_width || img.naturalWidth;
+      const ih = meta.image_height || img.naturalHeight;
+      const x = ((ev.clientX - rect.left) / rect.width) * iw;
+      const y = ((ev.clientY - rect.top) / rect.height) * ih;
+      const ml = meta.margin_left;
+      const mt = meta.margin_top || 0;
+      const tw = meta.tile_px + (meta.gap || 0);
+      if (x < ml || y < mt || y >= mt + meta.mosaic_height) return null;
+      if (x >= ml + meta.mosaic_width) return null;
+      const col = Math.floor((x - ml) / tw);
+      const row = Math.floor((y - mt) / tw);
+      if (col < 0 || col >= meta.cols || row < 0 || row >= meta.rows) return null;
+      return row * meta.cols + col;
+    }
+
+    function showTile(idx) {
+      if (idx === lastIdx) return;
+      lastIdx = idx;
+      if (idx == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "余白（タイル外）";
+        pBody.textContent = "色のタイルにマウスを乗せてください。";
+        pBody.className = "body empty";
+        return;
+      }
+      const t = byIndex.get(idx);
+      if (!t || t.year == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "パディング";
+        pBody.textContent = "";
+        pBody.className = "body empty";
+        return;
+      }
+      pYear.textContent = t.jp;
+      pEvent.textContent = t.title || "";
+      if (!t.recorded) {
+        pHint.textContent = "記載なし";
+        pBody.textContent = "この年のデータがありません。";
+        pBody.className = "body empty";
+        return;
+      }
+      pHint.textContent = "基调: " + (t.mood || "—");
+      pBody.textContent = t.excerpt_jp || "";
+      pBody.className = "body";
+    }
+
+    function enableViewer() {
+      ready = true;
+      pYear.textContent = "—";
+      pHint.textContent = "モザイク上をなぞってください";
+      pBody.textContent = "年記の抜粋がここに表示されます";
+      img.addEventListener("mousemove", (ev) => showTile(tileAt(ev)));
+      img.addEventListener("mouseleave", () => {
+        lastIdx = -2;
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "モザイク上をなぞってください";
+        pBody.textContent = "年記の抜粋がここに表示されます";
+        pBody.className = "body empty";
+      });
+    }
+
+    Promise.all([
+      new Promise((resolve, reject) => {
+        if (img.complete && img.naturalWidth > 0) resolve();
+        else {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("mosaic_plain.png"));
+        }
+      }),
+      fetch("assets/history/tiles_hover.json").then((r) => {
+        if (!r.ok) throw new Error("tiles_hover.json");
+        return r.json();
+      }),
+    ])
+      .then(([, data]) => {
+        meta = data.meta;
+        meta.image_width = img.naturalWidth;
+        meta.image_height = img.naturalHeight;
+        byIndex = new Map(data.tiles.map((t) => [t.i, t]));
+        enableViewer();
+      })
+      .catch((e) => showError(String(e.message || e)));
+  </script>
+</body>
+</html>
