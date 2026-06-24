@@ -193,11 +193,40 @@
     <section class="case-study card-soft" id="case-study">
       <h2>仕上げの違いと、色の読み方</h2>
       <p class="case-study__frame">
-        標準とメタリックから<strong>どちらか1枚</strong>をお選びいただけます。
-        銘板に「Metallic」とあるのがメタリック版です。
+        同じ記録データから、<strong>標準</strong>か<strong>メタリック</strong>か、どちらか1枚をお選びいただけます。
+        色の並びは同じで、<strong>明るさと光沢</strong>が違います。
       </p>
 
-      <div class="mosaic-gallery">
+      <div class="finish-compare" role="list">
+        <article class="finish-compare__item" role="listitem">
+          <h3 class="finish-compare__name">標準</h3>
+          <p class="finish-compare__desc">落ち着いた色味。額縁に馴染む自然な仕上げ。</p>
+        </article>
+        <article class="finish-compare__item finish-compare__item--metallic" role="listitem">
+          <h3 class="finish-compare__name">メタリック</h3>
+          <p class="finish-compare__desc">光沢・明るめ。銘板に「Metallic」と入ります。</p>
+        </article>
+      </div>
+
+      <div class="mosaic-gallery mosaic-gallery--compare">
+        <article class="mosaic-variant">
+          <h3 class="mosaic-variant__title">標準（2001〜2026年）</h3>
+          <p class="mosaic-variant__meta">25年分、9,496日／ページ上部の制作例と同じ仕上げ</p>
+          <figure class="figure-mosaic">
+            <div class="figure-viewport">
+              <img
+                src="assets/260622_ハッピーノートモザイク額縁付き.png"
+                alt="制作実例：標準仕上げ（2001〜2026年、9496日）"
+                width="1220"
+                height="880"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>上→下：2001年→2026年／1マス＝1日</figcaption>
+          </figure>
+        </article>
+
         <article class="mosaic-variant">
           <h3 class="mosaic-variant__title">メタリック（2001〜2026年）</h3>
           <p class="mosaic-variant__meta">25年分、9,496日、光沢・明るめの仕上げ</p>
@@ -216,6 +245,7 @@
           </figure>
         </article>
       </div>
+      <p class="mosaic-gallery-note">左右を見比べてください。依頼時は<strong>どちらか一方</strong>をお選びいただきます。</p>
 
       <figure class="figure-legend">
         <img src="assets/legend.png" alt="色の読み方（凡例）" loading="lazy" />
