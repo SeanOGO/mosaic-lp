@@ -22,6 +22,17 @@ body {
   line-height: 1.7;
 }
 
+a {
+  color: var(--hn-orange);
+  text-decoration: none;
+}
+
+a:hover,
+ a:focus {
+  color: #d97706;
+  text-decoration: underline;
+}
+
 .lp {
   max-width: 920px;
   margin: 0 auto;
@@ -566,7 +577,7 @@ h2 {
 .flow-lead {
   margin: 0 0 1.25rem;
   font-size: 1.05rem;
-  color: #4a5568;
+  color: #5f7787;
   line-height: 1.7;
 }
 
@@ -715,7 +726,7 @@ section {
 
 .case-note {
   font-size: 0.95rem;
-  color: #4a5568;
+  color: #5c7588;
 }
 
 .hn-guide .hn-sub {
@@ -1137,3 +1148,139 @@ section {
 .hn-teaser--appendix h2 {
   font-size: 1.05rem;
 }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --hn-orange: #ffb347;
+      --hn-warm: #ffab40;
+      --hn-cream: #2c2420;
+      --hn-ink: #f1e5d2;
+      --text: #f4efe9;
+      --muted: #b8aca0;
+    }
+
+    body {
+      background: linear-gradient(160deg, #111113 0%, #181817 40%, #211f1b 100%);
+      color: var(--text);
+    }
+
+    .hero .eyebrow,
+    .hero-title__soft,
+    .lead,
+    .showcase__lead,
+    .finish-compare__desc,
+    .mosaic-variant__meta,
+    .figure-mosaic figcaption,
+    .figure-legend figcaption,
+    .sample figcaption,
+    .campaign-lead,
+    .price-save,
+    .note,
+    .footer,
+    .footer-sitemap__title,
+    .footer-sitemap__list a,
+    .future,
+    .case-study__frame,
+    .voices__note,
+    .use-cases__grid strong,
+    .use-cases__grid span,
+    .you-can__sub,
+    .hn-note,
+    .step-fig figcaption,
+    .back-nav a,
+    .lang-nav a,
+    .lang-nav__current,
+    .faq-lead,
+    .faq-page-title,
+    .faq-item summary,
+    .faq-item p {
+      color: var(--text);
+    }
+
+    .hero-title__soft {
+      color: rgba(241, 229, 210, 0.95);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 2px 12px rgba(255, 179, 71, 0.12);
+    }
+
+    .hero-title__ni {
+      color: #f4d29a;
+    }
+
+    .hero__main::before {
+      background: radial-gradient(
+        ellipse 80% 70% at 30% 40%,
+        rgba(255, 179, 71, 0.18) 0%,
+        transparent 70%
+      );
+    }
+
+    .card,
+    .card-soft,
+    .figure-viewport,
+    .figure-legend img,
+    .use-cases__grid li,
+    .footer-sitemap,
+    .faq-item,
+    .campaign-lead {
+      background: #1e1c18;
+      border-color: rgba(255, 179, 71, 0.14);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .showcase {
+      border-color: rgba(255, 179, 71, 0.14);
+      box-shadow: 0 12px 40px rgba(255, 179, 71, 0.08);
+    }
+
+    .finish-compare__item {
+      background: #2a2723;
+      border-color: rgba(255, 179, 71, 0.15);
+    }
+
+    .hero__luna-title,
+    .hero__luna-title-line,
+    .btn,
+    .btn-outline,
+    .page-nav a,
+    .price-badge,
+    .price-now span,
+    .price-consult,
+    .back-nav a {
+      color: var(--text);
+    }
+
+    .hero__luna-title {
+      color: #d8b68c;
+    }
+
+    .btn {
+      background: var(--hn-orange);
+      color: #1b150f;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--hn-orange);
+      border-color: rgba(255, 179, 71, 0.55);
+    }
+
+    .page-nav {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .figure-viewport,
+    .figure-legend img {
+      border: 1px solid rgba(255, 179, 71, 0.12);
+    }
+
+    .body,
+    section,
+    .hero,
+    .use-cases__grid li,
+    .faq-item {
+      background: transparent;
+    }
+  }
