@@ -620,7 +620,10 @@ section {
 }
 
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
   background: var(--hn-orange);
   color: #fff;
   padding: 0.85rem 1.5rem;
@@ -628,6 +631,7 @@ section {
   font-weight: 700;
   text-decoration: none;
   text-align: center;
+  line-height: 1;
 }
 
 .btn:hover {
