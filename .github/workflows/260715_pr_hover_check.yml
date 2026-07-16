@@ -17,22 +17,27 @@ jobs:
           FAIL=0
 
           # 必須ファイル（ホバーデータ）
-          if [ ! -f assets/crypto/tiles_hover.json ] && [ ! -f assets/crypto/260702_tiles_hover.json ]; then
+          # GitHub 追跡は history 系。crypto はローカル未プッシュのため任意
+          if [ -f assets/history/tiles_hover.json ]; then
+            echo "OK: assets/history/tiles_hover.json"
+          elif [ -f assets/crypto/tiles_hover.json ] || [ -f assets/crypto/260702_tiles_hover.json ]; then
+            echo "OK: assets/crypto/tiles_hover.json 系統"
+          else
             echo "::error::tiles_hover.json 系統が見つかりません"
             FAIL=1
-          else
-            echo "OK: tiles_hover.json 系統あり"
           fi
 
-          # crypto ページが hover json を参照していること
-          if [ -f crypto.html ]; then
-            if ! grep -q 'tiles_hover' crypto.html; then
-              echo "::error::crypto.html が tiles_hover を参照していません"
-              FAIL=1
-            else
-              echo "OK: crypto.html → tiles_hover"
+          # history / crypto が hover json を参照していること（存在するページのみ）
+          for page in history.html crypto.html; do
+            if [ -f "$page" ]; then
+              if ! grep -q 'tiles_hover' "$page"; then
+                echo "::error::$page が tiles_hover を参照していません"
+                FAIL=1
+              else
+                echo "OK: $page → tiles_hover"
+              fi
             fi
-          fi
+          done
 
           # hover 系セレクタが完全消失していないこと（主要ページ）
           for f in index.html history.html history-demo.css; do
