@@ -43,7 +43,13 @@
 .history-demo .lead {
   color: var(--muted, #718096);
   font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.history-demo .demo-disclaimer {
   margin: 0 0 1.25rem;
+  font-size: 0.82rem;
+  color: var(--muted, #8a8074);
 }
 
 .history-demo .layout {
@@ -113,6 +119,62 @@
   font-size: 0.88rem;
   color: #5a4030;
   margin: 0.2rem 0 0;
+}
+
+.history-demo .mosaic-legend {
+  margin-top: 14px;
+  padding: 12px 14px 14px;
+  background: #fcf8f2;
+  border: 1px solid rgba(160, 120, 85, 0.5);
+  text-align: left;
+}
+
+.history-demo .mosaic-legend__title {
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ff9800;
+  margin: 0 0 0.35rem;
+}
+
+.history-demo .mosaic-legend__lead {
+  font-size: 0.78rem;
+  color: #8a7a6a;
+  margin: 0 0 0.65rem;
+  line-height: 1.55;
+}
+
+.history-demo .mosaic-legend__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.45rem 0.85rem;
+}
+
+.history-demo .mosaic-legend__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #4a4038;
+}
+
+.history-demo .mosaic-legend__swatch {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(120, 100, 80, 0.35);
+  border-radius: 2px;
+  margin-top: 0.08rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.history-demo .mosaic-legend__item strong {
+  font-weight: 700;
+  color: #5a4030;
 }
 
 .history-demo #panel {

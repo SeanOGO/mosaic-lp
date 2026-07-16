@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ハッピーノートモザイク世界市場版 — ホバーデモ | ハッピーノートモザイク</title>
+  <meta name="description" content="2018年以降、1日1タイルで世界のニュースと市場の感情を可視化。モザイクをなぞると日付、感情指数、世界・市場ニュース、物語の抜粋が表示されます。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="history-demo.css" />
+</head>
+<body>
+  <main class="history-demo">
+    <nav class="lang-nav" aria-label="Language">
+      <span class="lang-nav__current" aria-current="page">日本語</span>
+      <a href="en/crypto.html" lang="en">English</a>
+      <a href="corporate.html">法人向け</a>
+    </nav>
+
+    <p class="demo-banner">デモ — 世界市場（2018–）· メタリック仕上げ。色のタイルにマウスを乗せると、その日の指数と物語の抜粋が右に表示されます。</p>
+    <h1>ハッピーノートモザイク世界市場版 — ホバーデモ</h1>
+    <p class="lead">1タイル＝1日 · 公開されている市場感情指数 · ハッピーノートと同系の色（ミント・緑・黄・オレンジ・青・紫）· Powered by ハッピーノート</p>
+    <p class="demo-disclaimer">本作品は市場の感情の可視化アートです。</p>
+
+    <div class="layout">
+      <div class="mingei-wall">
+        <div class="mingei-frame">
+          <div class="mingei-mat">
+            <img id="mosaic" src="assets/crypto/mosaic_plain.png" alt="ハッピーノートモザイク世界市場版 2018年以降" />
+          </div>
+        </div>
+        <div class="mingei-placard">
+          <p class="title">ハッピーノートモザイク世界市場版</p>
+          <p class="sub">3,070日 · メタリック</p>
+        </div>
+        <section class="mosaic-legend" aria-label="色の凡例">
+          <h2 class="mosaic-legend__title">色の凡例</h2>
+          <p class="mosaic-legend__lead">1タイル＝1日。市場の感情を、ハッピーノートと同系の色で表しています（上→下で 2018年→）。</p>
+          <ul class="mosaic-legend__grid">
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#f5fbf7"></span><span><strong>ミント</strong> — 静か・中立</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#a5d6a7"></span><span><strong>薄緑</strong> — 穏やか</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#66bb6a"></span><span><strong>緑</strong> — 安定</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#fff9c4"></span><span><strong>黄</strong> — 軽い期待</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#ffb366"></span><span><strong>オレンジ</strong> — 期待・強欲・高揚</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#42a5f5"></span><span><strong>青</strong> — 不安・恐怖</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#6a1b9a"></span><span><strong>紫</strong> — 強い不安・極度の動揺</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <aside id="panel">
+        <div class="year" id="pYear">読み込み中…</div>
+        <div class="event" id="pEvent"></div>
+        <div class="hint" id="pHint">データを準備しています</div>
+        <div id="pBody" class="body empty">しばらくお待ちください</div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">クラフトジャパン株式会社</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="サイトマップ">
+        <p class="footer-sitemap__title">サイトマップ</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="corporate.html">法人や団体向け</a></li>
+          <li><a href="history.html">日本史デモ（ホバー）</a></li>
+          <li><a href="crypto.html">世界市場版デモ（ホバー）</a></li>
+          <li><a href="happynote.html">ハッピーノート（DL、バックアップ）</a></li>
+          <li><a href="faq.html">Q&amp;A</a></li>
+          <li><a href="law.html">特商法、返品</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const LANG = "ja";
+    let meta = null;
+    let byIndex = null;
+    let ready = false;
+    let lastIdx = -1;
+
+    const pYear = document.getElementById("pYear");
+    const pEvent = document.getElementById("pEvent");
+    const pHint = document.getElementById("pHint");
+    const pBody = document.getElementById("pBody");
+    const panel = document.getElementById("panel");
+    const img = document.getElementById("mosaic");
+
+    function showError(msg) {
+      panel.style.borderColor = "#c44";
+      pYear.textContent = "エラー";
+      pHint.textContent = msg;
+      pBody.textContent = "assets/crypto/tiles_hover.json を確認してください。";
+    }
+
+    function tileAt(ev) {
+      if (!ready || !meta) return undefined;
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0) return undefined;
+      const iw = meta.image_width || img.naturalWidth;
+      const ih = meta.image_height || img.naturalHeight;
+      const x = ((ev.clientX - rect.left) / rect.width) * iw;
+      const y = ((ev.clientY - rect.top) / rect.height) * ih;
+      const ml = meta.margin_left;
+      const mt = meta.margin_top || 0;
+      const tw = meta.tile_px + (meta.gap || 0);
+      if (x < ml || y < mt || y >= mt + meta.mosaic_height) return null;
+      if (x >= ml + meta.mosaic_width) return null;
+      const col = Math.floor((x - ml) / tw);
+      const row = Math.floor((y - mt) / tw);
+      if (col < 0 || col >= meta.cols || row < 0 || row >= meta.rows) return null;
+      return row * meta.cols + col;
+    }
+
+    function showTile(idx) {
+      if (idx === lastIdx) return;
+      lastIdx = idx;
+      if (idx == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "余白（タイル外）";
+        pBody.textContent = "色のタイルにマウスを乗せてください。";
+        pBody.className = "body empty";
+        return;
+      }
+      const t = byIndex.get(idx);
+      if (!t || t.date == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "パディング";
+        pBody.textContent = "";
+        pBody.className = "body empty";
+        return;
+      }
+      pYear.textContent = t.jp;
+      pEvent.textContent = t.title || "";
+      if (!t.recorded) {
+        pHint.textContent = "記載なし";
+        pBody.textContent = "この日のデータがありません。";
+        pBody.className = "body empty";
+        return;
+      }
+      const val = t.value != null ? "指数 " + t.value + "・" : "";
+      pHint.textContent = val + "感情: " + (t.mood || "—");
+      let body = "";
+      if (t.world_news_jp) {
+        body += "【世界】 " + t.world_news_jp + "\n\n";
+      }
+      if (t.market_news_jp || t.news_jp) {
+        body += "【市場】 " + (t.market_news_jp || t.news_jp) + "\n\n";
+      }
+      body += t.excerpt_jp || "";
+      pBody.textContent = body;
+      pBody.className = "body";
+    }
+
+    function enableViewer() {
+      ready = true;
+      pYear.textContent = "—";
+      pHint.textContent = "モザイク上をなぞってください";
+      pBody.textContent = "物語の抜粋がここに表示されます";
+      img.addEventListener("mousemove", (ev) => showTile(tileAt(ev)));
+      img.addEventListener("mouseleave", () => {
+        lastIdx = -2;
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "モザイク上をなぞってください";
+        pBody.textContent = "物語の抜粋がここに表示されます";
+        pBody.className = "body empty";
+      });
+    }
+
+    Promise.all([
+      new Promise((resolve, reject) => {
+        if (img.complete && img.naturalWidth > 0) resolve();
+        else {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("mosaic_plain.png"));
+        }
+      }),
+      fetch("assets/crypto/tiles_hover.json").then((r) => {
+        if (!r.ok) throw new Error("tiles_hover.json");
+        return r.json();
+      }),
+    ])
+      .then(([, data]) => {
+        meta = data.meta;
+        meta.image_width = img.naturalWidth;
+        meta.image_height = img.naturalHeight;
+        byIndex = new Map(data.tiles.map((t) => [t.i, t]));
+        enableViewer();
+      })
+      .catch((e) => showError(String(e.message || e)));
+  </script>
+</body>
+</html>

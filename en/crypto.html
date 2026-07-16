@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Note Mosaic — World Markets Edition — Hover demo | Happy Note Mosaic</title>
+  <meta name="description" content="From 2018 onward: one tile per day of world events and market sentiment. Hover for the index, world and market headlines, and a personified excerpt. Not investment advice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../history-demo.css" />
+</head>
+<body>
+  <main class="history-demo">
+    <nav class="lang-nav" aria-label="Language">
+      <a href="../crypto.html" lang="ja">日本語</a>
+      <span class="lang-nav__current" aria-current="page">English</span>
+      <a href="corporate.html">For organizations</a>
+    </nav>
+
+    <p class="demo-banner">Demo — World markets era (from 2018) · Metallic finish. Hover a colored tile to read that day’s index and story excerpt.</p>
+    <h1>Happy Note Mosaic — World Markets Edition — Hover demo</h1>
+    <p class="lead">One tile = one day · Public sentiment index · Happy Note palette (mint · green · yellow · orange · blue · purple) · Powered by Happy Note</p>
+    <p class="demo-disclaimer">This work is art that visualizes market sentiment.</p>
+
+    <div class="layout">
+      <div class="mingei-wall">
+        <div class="mingei-frame">
+          <div class="mingei-mat">
+            <img id="mosaic" src="../assets/crypto/mosaic_plain.png" alt="Happy Note Mosaic — World Markets Edition from 2018" />
+          </div>
+        </div>
+        <div class="mingei-placard">
+          <p class="title">Happy Note Mosaic — World Markets Edition</p>
+          <p class="sub">3,070 days · Metallic</p>
+        </div>
+        <section class="mosaic-legend" aria-label="Color legend">
+          <h2 class="mosaic-legend__title">Color legend</h2>
+          <p class="mosaic-legend__lead">One tile = one day. Market sentiment in the Happy Note palette (top → bottom: 2018 →).</p>
+          <ul class="mosaic-legend__grid">
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#f5fbf7"></span><span><strong>Mint</strong> — Quiet · neutral</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#a5d6a7"></span><span><strong>Light green</strong> — Calm</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#66bb6a"></span><span><strong>Green</strong> — Stable</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#fff9c4"></span><span><strong>Yellow</strong> — Mild optimism</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#ffb366"></span><span><strong>Orange</strong> — Optimism · greed · euphoria</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#42a5f5"></span><span><strong>Blue</strong> — Anxiety · fear</span></li>
+            <li class="mosaic-legend__item"><span class="mosaic-legend__swatch" style="background:#6a1b9a"></span><span><strong>Purple</strong> — Strong anxiety · extreme turmoil</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <aside id="panel">
+        <div class="year" id="pYear">Loading…</div>
+        <div class="event" id="pEvent"></div>
+        <div class="hint" id="pHint">Preparing data</div>
+        <div id="pBody" class="body empty">Please wait</div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://craftjapan-gp.co.jp/" target="_blank" rel="noopener noreferrer">Craft Japan Inc.</a>
+      </p>
+      <nav class="footer-sitemap" aria-label="Sitemap">
+        <p class="footer-sitemap__title">Sitemap</p>
+        <ul class="footer-sitemap__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="corporate.html">For organizations</a></li>
+          <li><a href="history.html">Japan history demo</a></li>
+          <li><a href="crypto.html">World Markets demo</a></li>
+          <li><a href="happynote.html">Happy Note (backup)</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="law.html">Legal</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const LANG = "en";
+    let meta = null;
+    let byIndex = null;
+    let ready = false;
+    let lastIdx = -1;
+
+    const pYear = document.getElementById("pYear");
+    const pEvent = document.getElementById("pEvent");
+    const pHint = document.getElementById("pHint");
+    const pBody = document.getElementById("pBody");
+    const panel = document.getElementById("panel");
+    const img = document.getElementById("mosaic");
+
+    function showError(msg) {
+      panel.style.borderColor = "#c44";
+      pYear.textContent = "Error";
+      pHint.textContent = msg;
+      pBody.textContent = "Check assets/crypto/tiles_hover.json.";
+    }
+
+    function tileAt(ev) {
+      if (!ready || !meta) return undefined;
+      const rect = img.getBoundingClientRect();
+      if (rect.width <= 0) return undefined;
+      const iw = meta.image_width || img.naturalWidth;
+      const ih = meta.image_height || img.naturalHeight;
+      const x = ((ev.clientX - rect.left) / rect.width) * iw;
+      const y = ((ev.clientY - rect.top) / rect.height) * ih;
+      const ml = meta.margin_left;
+      const mt = meta.margin_top || 0;
+      const tw = meta.tile_px + (meta.gap || 0);
+      if (x < ml || y < mt || y >= mt + meta.mosaic_height) return null;
+      if (x >= ml + meta.mosaic_width) return null;
+      const col = Math.floor((x - ml) / tw);
+      const row = Math.floor((y - mt) / tw);
+      if (col < 0 || col >= meta.cols || row < 0 || row >= meta.rows) return null;
+      return row * meta.cols + col;
+    }
+
+    function showTile(idx) {
+      if (idx === lastIdx) return;
+      lastIdx = idx;
+      if (idx == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Outside tiles";
+        pBody.textContent = "Move the mouse over a colored tile.";
+        pBody.className = "body empty";
+        return;
+      }
+      const t = byIndex.get(idx);
+      if (!t || t.date == null) {
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Padding";
+        pBody.textContent = "";
+        pBody.className = "body empty";
+        return;
+      }
+      pYear.textContent = t.en;
+      pEvent.textContent = t.title_en || "";
+      if (!t.recorded) {
+        pHint.textContent = "No data";
+        pBody.textContent = "No entry for this day.";
+        pBody.className = "body empty";
+        return;
+      }
+      const val = t.value != null ? "Index " + t.value + " · " : "";
+      pHint.textContent = val + "Mood: " + (t.mood_en || t.mood || "—");
+      let body = "";
+      if (t.world_news_en) {
+        body += "[World] " + t.world_news_en + "\n\n";
+      }
+      if (t.market_news_en || t.news_en) {
+        body += "[Market] " + (t.market_news_en || t.news_en) + "\n\n";
+      }
+      body += t.excerpt_en || "";
+      pBody.textContent = body;
+      pBody.className = "body";
+    }
+
+    function enableViewer() {
+      ready = true;
+      pYear.textContent = "—";
+      pHint.textContent = "Move across the mosaic";
+      pBody.textContent = "Story excerpts appear here";
+      img.addEventListener("mousemove", (ev) => showTile(tileAt(ev)));
+      img.addEventListener("mouseleave", () => {
+        lastIdx = -2;
+        pYear.textContent = "—";
+        pEvent.textContent = "";
+        pHint.textContent = "Move across the mosaic";
+        pBody.textContent = "Story excerpts appear here";
+        pBody.className = "body empty";
+      });
+    }
+
+    Promise.all([
+      new Promise((resolve, reject) => {
+        if (img.complete && img.naturalWidth > 0) resolve();
+        else {
+          img.onload = () => resolve();
+          img.onerror = () => reject(new Error("mosaic_plain.png"));
+        }
+      }),
+      fetch("../assets/crypto/tiles_hover.json").then((r) => {
+        if (!r.ok) throw new Error("tiles_hover.json");
+        return r.json();
+      }),
+    ])
+      .then(([, data]) => {
+        meta = data.meta;
+        meta.image_width = img.naturalWidth;
+        meta.image_height = img.naturalHeight;
+        byIndex = new Map(data.tiles.map((t) => [t.i, t]));
+        enableViewer();
+      })
+      .catch((e) => showError(String(e.message || e)));
+  </script>
+</body>
+</html>

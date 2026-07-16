@@ -19,6 +19,9 @@
     <loc>https://mosaic-lp.vercel.app/history.html</loc>
   </url>
   <url>
+    <loc>https://mosaic-lp.vercel.app/crypto.html</loc>
+  </url>
+  <url>
     <loc>https://mosaic-lp.vercel.app/en/index.html</loc>
   </url>
   <url>
@@ -35,5 +38,8 @@
   </url>
   <url>
     <loc>https://mosaic-lp.vercel.app/en/history.html</loc>
+  </url>
+  <url>
+    <loc>https://mosaic-lp.vercel.app/en/crypto.html</loc>
   </url>
 </urlset>
